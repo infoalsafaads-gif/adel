@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#18191d">
+  <meta name="description" content="صمّم بطاقتك في استوديو عادل أبوصفا. اكتب على الصور، وجرّب الألوان والفلاتر والحركة ثم نزّل تصميمك.">
+  <title>استوديو عادل أبوصفا | محرّر الصور والنصوص</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section id="gate">
+<form id="login">
+<h1><img src="assets/mark.svg" width="44" alt="">استوديو عادل أبوصفا</h1>
+<h2>تسجيل الدخول</h2>
+<p>ابدأ مشروعك في مساحة التحرير الخاصة بك.</p>
+<label>اسم العرض<input id="nickname" maxlength="30" required placeholder="اسمك هنا" autocomplete="nickname"></label>
+<label><input type="checkbox" id="remember" checked> تذكّر اسمي على هذا الجهاز</label>
+<button class="primary">دخول إلى الاستوديو ←</button>
+<button type="button" id="guest" class="outline">المتابعة كضيف</button>
+<small>دخول تجريبي محلي · لا يتطلب كلمة مرور</small>
+</form>
+<div id="poster"><div dir="ltr">ADIL ABUSAFA &nbsp; / &nbsp; STUDIO</div><strong>حول أفكارك إلى إبداع</strong><div dir="ltr">01 &nbsp; ━━━━━ &nbsp; LAKE &nbsp; / &nbsp; 16:9</div></div>
+</section>
+<header>
+  <div class="wrap nav">
+    <h1><img src="assets/mark.svg" alt="" width="48" height="48"><span>استوديو <strong>عادل أبوصفا</strong></span></h1>
+    <div class="actions">
+<button id="account" title="الحساب وتسجيل الخروج"></button><button id="pro">✦ ترقية إلى Pro</button>
+      <button id="fresh" class="outline" title="المشاريع" aria-label="المشاريع"><i data-icon="plus"></i><span>المشاريع</span></button>
+      <button class="primary" id="download" aria-label="تنزيل التصميم"><i data-icon="download"></i><span>تصدير</span></button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="workspace">
+    <section class="stage" aria-label="معاينة التصميم">
+      <div class="board" id="board">
+        <div id="surface">
+          <canvas id="art" width="1920" height="1080" tabindex="0" aria-label="لوحة التصميم. اسحب النص لتحريكه أو استخدم مفاتيح الأسهم."></canvas>
+          <div class="guide vertical" hidden></div><div class="guide horizontal" hidden></div>
+        </div>
+        <div id="dropCue" hidden><i data-icon="upload"></i> أفلت الصورة هنا</div>
+      </div>
+      <div class="stageBar">
+        <div class="cluster">
+          <button id="undo" aria-label="تراجع" title="تراجع (Ctrl+Z)" disabled><i data-icon="undo"></i></button>
+          <button id="redo" aria-label="إعادة" title="إعادة (Ctrl+Shift+Z)" disabled><i data-icon="redo"></i></button>
+          <div class="divider"></div>
+          <button id="reset" title="إعادة ضبط التصميم" aria-label="إعادة ضبط التصميم"><i data-icon="reset"></i></button>
+        </div>
+        <span class="hint"><i data-icon="move"></i>اسحب النص لتغيير مكانه</span>
+        <div class="cluster">
+          <label class="ratio" title="أبعاد التصميم"><i data-icon="frame"></i><bdi id="ratioLabel">16:9</bdi><i data-icon="down"></i>
+            <select id="ratio" aria-label="أبعاد التصميم">
+              <option value="wide">أفقي &nbsp; 16:9</option><option value="land">صورة &nbsp; 3:2</option><option value="square">مربّع &nbsp; 1:1</option><option value="post">منشور &nbsp; 4:5</option><option value="story">قصة &nbsp; 9:16</option>
+            </select>
+          </label>
+          <div class="divider"></div>
+          <button id="full" aria-label="تكبير المعاينة" title="تكبير المعاينة"><i data-icon="expand"></i></button>
+        </div>
+      </div>
+      <section class="sequence">
+<div class="row"><b>التسلسل <small dir="ltr" id="duration"></small></b><button id="saveProject">حفظ المشروع</button><button id="preview">▶ معاينة</button><button id="addScene">＋ مشهد</button></div>
+<div id="strip" dir="ltr"></div>
+<div class="row"><label>مدة المشهد <select id="seconds"></select></label><button id="earlier">تقديم</button><button id="later">تأخير</button><button id="removeScene">حذف</button></div>
+</section>
+    </section>
+
+    <section class="inspector" aria-label="أدوات التصميم">
+      <nav aria-label="اختيار أداة">
+        <button data-tab="text" aria-pressed="true"><i data-icon="type"></i>النص</button>
+        <button data-tab="image" aria-pressed="false"><i data-icon="image"></i>الصورة</button>
+        <button data-tab="filter" aria-pressed="false"><i data-icon="sliders"></i>الفلاتر</button>
+        <button data-tab="motion" aria-pressed="false"><i data-icon="motion"></i>الحركة</button>
+      </nav>
+      <div class="pane" id="textPane">
+        <div class="row"><b>طبقات النص</b><button id="addText">＋ طبقة</button><button id="removeText">حذف</button></div><div id="layers"></div>
+<div class="field"><label for="words">محتوى النص</label>
+          <div class="writing"><textarea id="words" maxlength="150" rows="2" placeholder="اكتب نصك هنا..." spellcheck="false">حول أفكارك إلى إبداع</textarea><span id="count" dir="ltr"></span></div>
+        </div>
+        <div class="fontRow">
+          <div class="field"><label for="font">نوع الخط</label>
+            <div class="select"><select id="font">
+              <option value="Alexandria">الإسكندرية</option><option value="Cairo">القاهرة</option><option value="Tajawal">تجوال</option><option value="Naskh">النسخ</option>
+            </select><i data-icon="down"></i></div>
+          </div>
+          <div class="field"><label for="size">حجم الخط</label>
+            <div class="stepper" dir="ltr"><button data-step="-4" aria-label="تصغير الخط"><i data-icon="minus"></i></button><input id="size" type="number" inputmode="numeric" min="12" max="200" value="88"><button data-step="4" aria-label="تكبير الخط"><i data-icon="plus"></i></button></div>
+          </div>
+        </div>
+        <div class="formatRow">
+          <div class="seg" role="group" aria-label="تنسيق الخط" dir="ltr">
+            <button data-style="bold" title="عريض" aria-label="عريض"><i data-icon="bold"></i></button>
+            <button data-style="italic" title="مائل" aria-label="مائل"><i data-icon="italic"></i></button>
+            <button data-style="underline" title="تسطير" aria-label="تسطير"><i data-icon="underline"></i></button>
+          </div>
+          <div class="seg" role="group" aria-label="المحاذاة" dir="ltr">
+            <button data-align="left" aria-label="محاذاة لليسار" title="محاذاة لليسار"><i data-icon="left"></i></button>
+            <button data-align="center" aria-label="توسيط" title="توسيط"><i data-icon="center"></i></button>
+            <button data-align="right" aria-label="محاذاة لليمين" title="محاذاة لليمين"><i data-icon="right"></i></button>
+          </div>
+        </div>
+        <div class="field"><span class="label">لون النص</span><div class="palette" id="palette"></div></div>
+        <div id="typeFx"></div><div class="toggles">
+          <button class="toggle" role="switch" data-style="shadow"><i data-icon="shadow"></i>ظل النص<span class="track"></span></button>
+          <button class="toggle" role="switch" data-style="flourish"><i data-icon="sparkles"></i>زخارف النص<span class="track"></span></button>
+        </div>
+      </div>
+      <div class="pane" id="imagePane" hidden>
+        <input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" hidden>
+        <button class="drop" id="upload"><i data-icon="upload"></i><b>ارفع صورة من جهازك</b><span>أو اسحبها وأفلتها على اللوحة</span></button>
+        <div class="field"><span class="label">خلفيات جاهزة</span><div id="photos" class="photos"></div></div>
+        <div class="field"><span class="label">خلفية بلون واحد</span><div id="backgrounds" class="palette"></div></div>
+        <div class="field" id="zoomField"><label for="zoom">تكبير الصورة <output for="zoom"></output></label><input type="range" id="zoom" min="100" max="250" value="100"></div>
+        <div class="tools" id="photoTools">
+          <button class="outline" id="rotate"><i data-icon="reset"></i>تدوير</button>
+          <button class="outline" id="flip"><i data-icon="flip"></i>عكس</button>
+          <button class="outline" id="fit"><i data-icon="fit"></i>احتواء</button>
+        </div>
+        <p class="note"><i data-icon="lock"></i>صورك تبقى على جهازك.</p>
+      </div>
+      <div class="pane" id="filterPane" hidden>
+        <div class="field"><span class="label">فلاتر الصورة</span><div id="filters" class="choices"></div></div>
+        <b>تصحيح الألوان · Lumetri Color</b><div id="tuning"></div>
+        <button id="clearFilter" class="textBtn"><i data-icon="reset"></i>إعادة ضبط الفلاتر</button>
+        <p class="note" id="noPhoto" hidden>اختر صورة من تبويب الصورة لتجربة الفلاتر.</p>
+      </div>
+      <div class="pane" id="motionPane" hidden>
+        <div class="field"><span class="label">حركة النص</span><div class="choices" id="motions"></div></div>
+        <div class="field"><label for="speed">مدة الحركة <output for="speed"></output></label><input type="range" min="1" max="5" step=".5" id="speed"></div>
+        <button id="play" class="primary"></button>
+        <p class="note"><i data-icon="info"></i>اختر حركة ثم نزّل التصميم بصيغة GIF لحفظها.</p>
+      </div>
+    </section>
+  </div>
+  <section class="examples" aria-labelledby="examplesTitle">
+    <h2 id="examplesTitle"><i data-icon="layers"></i>قوالب جاهزة</h2>
+    <div id="templates"></div>
+  </section>
+</main>
+<dialog id="exportBox" aria-labelledby="exportTitle">
+  <div class="dialogTop"><h2 id="exportTitle">تنزيل التصميم</h2><button aria-label="إغلاق" data-close><i data-icon="x"></i></button></div>
+  <div class="row"><label>جودة JPG <select id="quality"><option value=".95">95%</option><option value="1">100%</option><option value=".8">80%</option></select></label><label>سرعة الفيديو <select id="fps"><option>30</option><option>24</option><option>60</option></select></label></div>
+<div class="formats"><button data-format="mp4"><i data-icon="motion"></i><span>فيديو التسلسل<small id="filmInfo"></small></span><bdi>MP4</bdi></button>
+    <button data-format="png"><i data-icon="image"></i><span>صورة عالية الجودة<bdi id="resolution"></bdi></span><bdi>PNG</bdi></button>
+    <button data-format="jpg"><i data-icon="image"></i><span>صورة بحجم أصغر<bdi id="jpegResolution"></bdi></span><bdi>JPG</bdi></button>
+    <button data-format="gif"><i data-icon="motion"></i><span>صورة متحركة<small id="gifHint"></small></span><bdi>GIF</bdi></button>
+    <p class="note" role="status" id="exportStatus" hidden></p>
+  </div>
+</dialog>
+<dialog id="startBox" aria-labelledby="startTitle">
+  <div class="dialogTop"><h2 id="startTitle">المشاريع</h2><button aria-label="إغلاق" data-close><i data-icon="x"></i></button></div>
+  <p>تصميم جديد</p><div id="sizes"></div>
+  <p class="note">ابدأ بلوحة فارغة بالحجم الذي يناسبك. يمكنك التراجع للعودة إلى تصميمك السابق.</p><h3>مشاريع محفوظة في هذا المتصفح</h3><div id="drafts"></div>
+</dialog>
+<div class="toast" hidden role="status"></div>
+<script src="gif.js"></script>
+<dialog id="profile"><div class="dialogTop"><h2>حسابي</h2><button data-close>✕</button></div><p id="person"></p><small>المشاريع المحفوظة مشتركة بين مستخدمي هذا المتصفح.</small><br><button class="outline" id="logout">تسجيل الخروج</button></dialog>
+<dialog id="plans"><div class="dialogTop"><h2>Studio Pro ✦</h2><button data-close>✕</button></div><p>صدّر الفيديو بمعدل 60 إطارًا في الثانية، وأنشئ تسلسلات تصل إلى 30 مشهدًا بدلًا من 10.</p><p class="note">تجربة محلية مجانية بدون دفع أو تجديد تلقائي</p><button class="primary" id="upgrade"></button></dialog>
+<script src="mp4.js"></script>
+<script src="studio.js"></script>
+</body>
+</html>
