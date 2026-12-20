@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#18191d">
   <meta name="description" content="صمّم بطاقتك في استوديو عادل أبوصفا. اكتب على الصور، وجرّب الألوان والفلاتر والحركة ثم نزّل تصميمك.">
-  <title>استوديو عادل أبوصفا | محرّر الصور والنصوص</title>
+  <title>استوديو عادل أبوصفا | صناعة الفيديو والصور</title>
   <link rel="icon" href="assets/mark.svg">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -14,7 +14,7 @@
 <form id="login">
 <h1><img src="assets/mark.svg" width="44" alt="">استوديو عادل أبوصفا</h1>
 <h2>أهلًا وسهلًا فيك!</h2>
-<p>ابدأ بصورة، أضف صوتك، واصنع أول مشهد.</p>
+<p>حرّك شخصيتك، أضف صوتك، واصنع أول فيديو.</p>
 <label>اسم العرض<input id="nickname" maxlength="30" required placeholder="اسمك هنا" autocomplete="nickname"></label>
 <label><input type="checkbox" id="remember" checked> تذكّر اسمي على هذا الجهاز</label>
 <button class="primary">دخول إلى الاستوديو ←</button>
@@ -62,7 +62,7 @@
         </div>
       </div>
       <section class="sequence">
-<div class="row"><b>التسلسل <small dir="ltr" id="duration"></small></b><button id="saveProject">حفظ المشروع</button><button id="preview">▶ معاينة</button><button id="addScene">＋ مشهد</button></div>
+<div class="row"><b>التسلسل <small dir="ltr" id="duration"></small></b><button id="makeMovie">صنع فيديو</button><button id="saveProject">حفظ المشروع</button><button id="preview">▶ معاينة</button><button id="addScene">＋ مشهد</button></div>
 <div id="strip" dir="ltr"></div>
 <div class="soundline">
 <button id="soundBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10v4m4-8v12m5-16v20m5-16v12m4-8v4"/></svg><span>إضافة صوت</span></button>
@@ -74,12 +74,27 @@
 
     <section class="inspector" aria-label="أدوات التصميم">
       <nav aria-label="اختيار أداة">
-        <button data-tab="text" aria-pressed="true"><i data-icon="type"></i>النص</button>
+        <button data-tab="actor" aria-pressed="false"><svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><circle cx="12" cy="5" r="3"/><path d="M4 8l8 3 8-3M12 11v5l-5 6m5-6 5 6"/></svg>شخصية</button><button data-tab="text" aria-pressed="true"><i data-icon="type"></i>النص</button>
         <button data-tab="image" aria-pressed="false"><i data-icon="image"></i>الصورة</button>
         <button data-tab="filter" aria-pressed="false"><i data-icon="sliders"></i>الفلاتر</button>
         <button data-tab="motion" aria-pressed="false"><i data-icon="motion"></i>الحركة</button>
       </nav>
-      <div class="pane" id="textPane">
+      <div class="pane" id="actorPane" hidden>
+<div class="row"><b>صنع فيديو</b><button id="quickText">＋ نص</button><button id="quickAudio">＋ صوت</button></div>
+<div id="cast"></div>
+<p class="note" id="actorTip">اختر شخصية لإضافتها إلى المشهد. اسحبها على اللوحة لتغيير مكانها.</p>
+<div id="puppet" hidden>
+<div class="row"><b>وضعيات الحركة</b><bdi id="keyTime"></bdi><button id="deleteActor">حذف الشخصية</button></div>
+<input type="range" class="audioControl" id="keyPos" min="0" max="100" aria-label="وقت الحركة">
+<div id="keys" dir="ltr"></div>
+<div class="row"><button id="addKey">◆ تثبيت وضعية</button><button id="delKey">حذف النقطة</button></div>
+<p class="note">حرّك المؤشر ثم اسحب الشخصية أو عدّل المفاصل. تُحفظ الوضعية عند هذا الوقت تلقائيًا.</p>
+<div class="row"><button data-act="wave">تلويح</button><button data-act="run">مشي</button><button data-act="jump">قفزة</button><button data-act="still">ثبات</button></div>
+<div class="row"><label>الملابس <input id="suit" type="color"></label><label>البشرة <input id="skin" type="color"></label>
+<select id="mood" aria-label="التعبير"><option value="happy">ابتسامة</option><option value="wow">دهشة</option><option value="calm">هدوء</option></select></div>
+<div id="bones"></div>
+</div></div>
+<div class="pane" id="textPane">
         <div class="row"><b>طبقات النص</b><button id="addText">＋ طبقة</button><button id="removeText">حذف</button></div><div id="layers"></div>
 <div class="field"><label for="words">محتوى النص</label>
           <div class="writing"><textarea id="words" maxlength="150" rows="2" placeholder="اكتب نصك هنا..." spellcheck="false">حول أفكارك إلى إبداع</textarea><span id="count" dir="ltr"></span></div>

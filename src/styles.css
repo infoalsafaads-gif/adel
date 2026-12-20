@@ -266,3 +266,21 @@ body:has(#gate:not([hidden])){overflow:hidden}
 .sequence .row{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 .sequence select{max-width:105px}
 @media(max-width:620px){.sequence .row{font-size:12px}.sequence .row button{padding:5px}.soundline{gap:6px}#controls{font-size:13px}#mixer{padding:16px}}
+nav{grid-template-columns:repeat(5,minmax(0,1fr))}
+nav button{font-size:13px}
+#cast{display:flex;gap:9px}
+#cast button{flex:1;flex-direction:column;background:linear-gradient(#233040,#181f29);padding:6px 0;border-radius:9px;font-size:12px;min-width:0}
+#cast canvas{width:74px;max-width:100%;height:auto}
+#cast button:hover,#cast button[aria-pressed=true],#keys [aria-pressed=true]{outline:2px solid #77caff;background:#214678}
+#puppet,#bones{display:grid;gap:11px}
+#actorPane>*{flex-shrink:0}
+#actorPane .row button,#keys button{padding:6px 9px;font-size:12px}
+#keys{display:flex;gap:7px;overflow:auto;padding:3px}
+#keys button{background:#191e29;color:#8fd8fa;border-radius:5px;flex:none}
+#actorPane label{font-size:13px;display:flex;align-items:center;gap:6px}
+#actorPane input[type=color]{width:28px;height:26px;cursor:pointer}
+#bones label{display:grid;grid-template-columns:76px 1fr 44px}
+#bones bdi,#keyTime{color:#81ddd6;font:12px monospace}
+#addKey,#makeMovie{color:#91dfed;background:#143e51}
+#makeMovie{border-radius:6px;padding:6px 10px;font-weight:700}
+@media(max-width:550px){#makeMovie{font-size:12px}nav button{font-size:12px}}
