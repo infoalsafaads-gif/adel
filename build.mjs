@@ -1,5 +1,5 @@
 // No dependencies. Produce one file that also works when opened from disk.
-import { readFileSync, mkdirSync, writeFileSync, readdirSync } from 'node:fs';
+import { readFileSync, mkdirSync, writeFileSync, readdirSync, copyFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname } from 'node:path';
 process.chdir(dirname(fileURLToPath(import.meta.url)));
@@ -21,3 +21,8 @@ if(html.includes('assets/'))throw Error('Missing assets');
 mkdirSync('dist',{recursive:true});
 writeFileSync('dist/index.html',html);
 console.log('Wrote dist/index.html',Buffer.byteLength(html),'bytes');
+
+// Include the AI director in the same static production build.
+mkdirSync('dist/studio-hub',{recursive:true});
+for (const file of ['index.html','app.js']) copyFileSync('studio-hub/'+file,'dist/studio-hub/'+file);
+console.log('Wrote dist/studio-hub');
